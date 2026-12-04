@@ -1,14 +1,21 @@
 # 🛰️ DeepLab Semantic Segmentation — VHR Satellite Imagery
 
 <p align="center">
+  <a href="https://deeplab-vhr-semantic-segmentation.streamlit.app/">
+    <img src="https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" />
+  </a>
   <img src="https://img.shields.io/badge/PyTorch-2.0+-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" />
+  <img src="https://img.shields.io/badge/ONNX%20Runtime-Deployed-005CED?style=for-the-badge&logo=onnx&logoColor=white" />
   <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Streamlit-Demo-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" />
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" />
 </p>
 
 <p align="center">
   <b>Pixel-level semantic segmentation of 10 object categories in Very High Resolution satellite images using all four DeepLab architectures (V1, V2, V3, V3+)</b>
+</p>
+
+<p align="center">
+  🚀 <a href="https://deeplab-vhr-semantic-segmentation.streamlit.app/"><b>Try the Live Interactive Demo →</b></a>
 </p>
 
 ---
@@ -123,14 +130,19 @@ DeepLab-VHR-Semantic-Segmentation/
 │   ├── evaluate.py               # Full evaluation with confusion matrix & per-class IoU
 │   └── export_onnx.py            # ONNX export, validation, and CPU/GPU benchmarking
 │
-├── app/                          # Streamlit demo application
-│   └── app.py                    # Interactive web UI (overlay, opacity, class filters)
+├── .streamlit/
+│   └── config.toml               # Streamlit Cloud theme & server config
 │
+├── app/                          # Streamlit demo application
+│   ├── app.py                    # Interactive web UI (ONNX Runtime + local PyTorch fallback)
+│   └── requirements.txt          # Lightweight cloud deployment dependencies
+│
+├── samples/                      # Curated VHR satellite sample images for live demo
 ├── checkpoints/                  # Saved weights (deeplabv3plus_best.pth, deeplabv3plus.onnx)
 ├── results/
 │   ├── evaluation/               # confusion_matrix.png, per_class_iou.png, results.json
 │   └── onnx/                     # ONNX visual inference outputs (001_onnx.png)
-├── requirements.txt              # Python dependencies
+├── requirements.txt              # Full Python dependencies (training & evaluation)
 └── README.md
 ```
 
@@ -276,15 +288,14 @@ Joint image-mask augmentation pipeline (applied identically to both):
 
 ---
 
-## 🖥️ Demo Application
+## 🖥️ Live Demo Application
 
-Interactive Streamlit web app with three pages:
+Try it live on **Streamlit Community Cloud**: **[deeplab-vhr-semantic-segmentation.streamlit.app](https://deeplab-vhr-semantic-segmentation.streamlit.app/)**
 
-| Page | Features |
-|------|----------|
-| **Predict** | Upload satellite image → select model → view segmentation overlay with class legend |
-| **Compare** | Run all 4 models on same image → 2×2 comparison grid with metrics |
-| **Results** | Training loss curves, mIoU progress, confusion matrix, per-class IoU chart |
+- **ONNX Runtime Inference:** Runs exported `deeplabv3plus.onnx` on CPU (auto-fetched from GitHub Releases) with ~439 MB peak RAM
+- **Built-in Sample Gallery:** Test immediately on curated VHR satellite scenes (`samples/`) or upload your own `.jpg`/`.png`/`.tif` imagery
+- **Interactive Controls:** Tune confidence threshold and mask overlay opacity in real time
+- **Detailed Outputs:** Side-by-side overlay, confidence & pixel coverage metric cards, detected class chips, and per-class mask breakdown
 
 ---
 
